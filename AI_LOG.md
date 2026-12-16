@@ -35,3 +35,21 @@ is that not possible to make the AI log so that it's an automatic mech to update
 **Done:** Recorded the plan. Added Claude Code hooks that log each prompt, the model and the start of the reply, then commit and push this file. Tested on a throwaway copy.
 
 ## Automatic entries
+
+### 2026-12-16 14:12 - AdriMaze
+
+**Prompt:**
+
+> do you have the hook for the AI log?
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> Yes, the hook is set up, and your question was just logged in [AI_LOG.md](AI_LOG.md) automatically.
+>
+> It's configured in [.claude/settings.json](.claude/settings.json), and the script is [.claude/hooks/ai_log.py](.claude/hooks/ai_log.py). It runs twice per message:
+> - **When you send a message:** it logs the date, your git username and your prompt, with email addresses and common access tokens removed.
+> - **When I finish replying:** it adds the model and the first 700 characters of my reply, then commits and pushes the log.
+>
+> This is the first message it has logged outside the test copy. The second step only runs once this reply ends, so I can't confirm it yet. To check, look for a "Tool / model [...]
