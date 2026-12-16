@@ -53,3 +53,23 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > - **When I finish replying:** it adds the model and the first 700 characters of my reply, then commits and pushes the log.
 >
 > This is the first message it has logged outside the test copy. The second step only runs once this reply ends, so I can't confirm it yet. To check, look for a "Tool / model [...]
+
+### 2026-12-16 14:14 - AdriMaze
+
+**Prompt:**
+
+> but does it also add the takss i ask you whathever?
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> Yes, every message you send me here is logged word for word, whether it's a task or a question. The second step works too: my last reply was added to the log, committed and pushed.
+>
+> **For tasks, it doesn't list exactly what I did.** It saves your request and only the first 700 characters of my final reply, so details further down are cut off. The code changes themselves are in the git history, because I commit and push them after each task.
+>
+> To make the log clearer, I'll start my reply to each task with a short summary of what I did, so it fits in the part that's saved.
+>
+> Two small exceptions:
+> - If you interrupt me before I finish, your prompt is logged but my reply may be missing.
+> - Images y [...]
