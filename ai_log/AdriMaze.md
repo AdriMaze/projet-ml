@@ -78,3 +78,18 @@
 **Prompt:**
 
 > apply in the hook
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> The hook now pulls the latest version from GitHub every time you send a message, before I start working. Everything is pushed, and I tested it with two throwaway copies acting as two group members.
+>
+> **The full cycle is now automatic:**
+> 1. **You send a message:** the hook pulls, then logs your prompt.
+> 2. **I do the task.**
+> 3. **I finish replying:** the hook logs my reply, commits any remaining work and pushes.
+>
+> **If the pull fails** (no internet, or a conflict), both you and I get a warning, and your files and commits are kept. I'll sort it out with you before changing anything.
+>
+> **The log is now one file per person.** In testing, when two people used Claude at the same time, their entries go [...]
