@@ -199,3 +199,15 @@ is that not possible to make the AI log so that it's an automatic mech to update
 
 > reconcile them and keep just one
 > everything will be done automatically, no need by hand
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> There is now just one log, [AI_LOG.md](AI_LOG.md), and the hook fills it in automatically. I moved all your entries into it, checked that none were lost, and deleted the `ai_log` folder. It's all pushed to GitHub.
+>
+> **Working at the same time is safe.** The hook now merges the log one whole entry at a time. I tested it with two throwaway copies sending messages at once, and each reply stayed under the right prompt.
+>
+> **Two things the hook can't do:**
+> - **Other AI tools:** it only sees Claude Code used in this project. If someone in your group uses ChatGPT, Copilot or claude.ai, it won't be logged, and the brief asks you to declare all AI use in the appendix.
+> - **Subscription plans:** the log o [...]
