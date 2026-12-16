@@ -4,7 +4,7 @@ Raw record of AI use, kept as source material for the appendix of the report (wh
 Each group member should also add their uses of other AI tools.
 
 - **Tool:** Claude Code (VS Code extension)
-- **Subscription plan:** TO FILL IN (free or paid, which plan)
+- **Subscription plan:** Adriel: Claude Pro (paid)
 
 ## 2026-12-16 - Adriel - Claude Opus 5.5 (`claude-opus-5-5`)
 
@@ -26,3 +26,12 @@ Each group member should also add their uses of other AI tools.
 starting from the first message on this conversation"
 
 **Done:** Created the git repository and a private GitHub remote, `.gitignore`, this log, and `CLAUDE.md` with the standing instructions. No modelling code written.
+
+### 4. Automatic log
+**Prompt:** "I have the Pro plan
+i will add the group member after thay
+is that not possible to make the AI log so that it's an automatic mech to update the log?"
+
+**Done:** Recorded the plan. Added Claude Code hooks that log each prompt, the model and the start of the reply, then commit and push this file. Tested on a throwaway copy.
+
+## Automatic entries
