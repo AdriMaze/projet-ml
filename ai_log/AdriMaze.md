@@ -139,3 +139,20 @@
 > I committed the notebook myself with a clear message, and the hook committed the log.
 >
 > **You have `AI_LOG.md` open, but new entries no longer go there.** Yours are in [ai_log/AdriMaze.md](ai_log/AdriMaze.md). [AI_LOG.md](AI_LOG. [...]
+
+### 2026-12-16 14:28 - AdriMaze
+
+**Prompt:**
+
+> why is there a ai_log file and then the AI_LOG.md ?
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> They hold two different things:
+>
+> - **[AI_LOG.md](AI_LOG.md)** is the part you fill in by hand: the tool and subscription plan, plus any other AI your group uses (ChatGPT, Copilot and so on). It also has the first four entries, from before the log was automatic.
+> - **[ai_log/](ai_log/)** is a folder the hook fills in, with one file per person. Yours is [ai_log/AdriMaze.md](ai_log/AdriMaze.md), and each group member will get their own.
+>
+> I split them when I added the automatic pull. With a single file, two people using Claude at the same time got their entries mixed together in my test, so you couldn't tell which reply belonged to whom. With one file each, that can't happen, as long as everyone [...]
