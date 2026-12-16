@@ -92,3 +92,19 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > | Pulling, doing the task, committing and pushing the work | Me, following [CLAUDE.md](CLAUDE.md) | Standing instructions I follow, but not enforced by a script |
 >
 > So if I ever forgot to push your work, the hook wouldn't commit it for you, because it only commits the log. You can check with `git status`: it should show no uncommitted files and say the branch is up to date with `origin/main [...]
+
+### 2026-12-16 14:16 - AdriMaze
+
+**Prompt:**
+
+> i want the comit as well in the hook
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> The hook now commits your work as well as the log. After each completed reply, it commits any uncommitted changes, then commits the log and pushes both. I tested it on a throwaway copy, and the change is committed and pushed.
+>
+> - **Commit messages:** I'll still commit finished work myself with a clear message. The hook catches anything left over and names it after your request, for example `Auto-save: make a model`.
+> - **Your own edits are included:** it commits every change in the project folder, including files you're halfway through editing.
+> - **What it skips:** it won't commit files over 50 MB, because GitHub refuses files over 100 MB and that would block later pushes. It also skips files [...]
