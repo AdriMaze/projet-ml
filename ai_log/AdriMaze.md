@@ -116,3 +116,26 @@
 >
 > **What matters most for the model:**
 > - **The target is very skewed.** The 1% highest values make up 32% of the variance, so they will weigh h [...]
+
+### 2026-12-16 14:27 - AdriMaze
+
+**Prompt:**
+
+> so now did you automatically updated the log, commited, pulled / pushed,
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> Yes, it all worked, and I just checked it against GitHub:
+>
+> | Step | Result |
+> |---|---|
+> | **Log** | All your prompts since the hook was set up are logged, including this one, along with my replies |
+> | **Commit** | The notebook (`ad9e82a`), then the log (`4cfd80c`), both at 14:26 |
+> | **Push** | Your project is in sync with GitHub, with nothing waiting to be sent |
+> | **Pull** | Runs when you send a message. It only leaves a trace if it fails, and there was no warning |
+>
+> I committed the notebook myself with a clear message, and the hook committed the log.
+>
+> **You have `AI_LOG.md` open, but new entries no longer go there.** Yours are in [ai_log/AdriMaze.md](ai_log/AdriMaze.md). [AI_LOG.md](AI_LOG. [...]
