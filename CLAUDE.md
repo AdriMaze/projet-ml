@@ -7,6 +7,8 @@ Brief: `project-44/project-44.pdf`. Data: `project-44/project-44-files/`.
 2. Complete the task.
 3. Commit the work and `git push`. The user has authorised this for this repository. Never force-push. If there is a conflict or a push fails, say so.
 
+The Stop hook also commits and pushes any work left uncommitted (`Auto-save: ...`). It is a safety net: still commit finished work yourself with a clear message.
+
 `AI_LOG.md` is filled in automatically by the hooks in `.claude/settings.json` (script: `.claude/hooks/ai_log.py`): do not add entries by hand. If the latest prompt is missing from the log, tell the user and add it.
 
 The repository must stay private unless the user says otherwise.

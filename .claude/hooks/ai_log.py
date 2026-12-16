@@ -1,7 +1,7 @@
-"""Claude Code hook: keeps AI_LOG.md up to date automatically.
+"""Claude Code hook: keeps AI_LOG.md up to date and saves the work automatically.
 
 UserPromptSubmit: writes the prompt to the log.
-Stop: adds the model and the start of the reply, then commits and pushes the log only.
+Stop: adds the model and the start of the reply, then commits any remaining work, commits the log, and pushes.
 """
 import json
 import os
@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LOG = ROOT / "AI_LOG.md"
 MAX_REPLY = 700
+MAX_FILE_MB = 50  # GitHub refuses files over 100 MB, which would block every later push
+SECRET = re.compile(r"(^|/)(\.env(\..+)?|credentials\.json|settings\.local\.json|id_rsa|id_ed25519|.+\.pem)$")
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
 
 
@@ -68,11 +70,12 @@ def on_prompt(event):
         return
     who = git("config", "user.name").stdout.strip() or "unknown"
     append(f"\n### {datetime.now():%Y-%m-%d %H:%M} - {who}\n\n**Prompt:**\n\n{quote(prompt)}\n")
-    pending_file(event).touch()
+    pending_file(event).write_text(" ".join(prompt.split())[:60], encoding="utf-8")
 
 
 def on_stop(event):
     pending = pending_file(event)
+    title = pending.read_text(encoding="utf-8") if pending.exists() else ""
     if pending.exists():
         reply = clean(event.get("last_assistant_message") or "")
         if len(reply) > MAX_REPLY:
@@ -80,7 +83,37 @@ def on_stop(event):
         append(f"\n**Tool / model:** Claude Code, `{model_used(event)}`\n\n"
                f"**Reply (start):**\n\n{quote(reply)}\n")
         pending.unlink()
-    return publish()
+    if busy():
+        return "Nothing was committed or pushed: a merge, rebase or conflict is in progress."
+    errors = [commit_work(title), publish()]
+    return " ".join(e for e in errors if e) or None
+
+
+def busy():
+    """True during a merge or rebase, when committing could save conflict markers."""
+    folder = ROOT / git("rev-parse", "--git-dir").stdout.strip()
+    names = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")
+    return any((folder / n).exists() for n in names) or bool(git("ls-files", "-u").stdout)
+
+
+def commit_work(title):
+    """Commit every change except the log. Returns a warning, or None."""
+    added = git("add", "-A", "--", ".", ":(exclude)AI_LOG.md")
+    if added.returncode:
+        return "Work not committed. " + added.stderr.strip()[:300]
+    skipped = []
+    for name in git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=d", "-z").stdout.split("\0"):
+        path = ROOT / name
+        if name and (SECRET.search(name) or path.is_file() and path.stat().st_size > MAX_FILE_MB * 1024**2):
+            git("reset", "-q", "--", name)
+            skipped.append(name)
+    if git("diff", "--cached", "--quiet", "--", ".", ":(exclude)AI_LOG.md").returncode:
+        done = git("commit", "-m", f"Auto-save: {title or 'work in progress'}")
+        if done.returncode:
+            return "Work not committed. " + (done.stderr or done.stdout).strip()[:300]
+    if skipped:
+        return "Not committed (too large or may contain secrets): " + ", ".join(skipped)
+    return None
 
 
 def publish():
