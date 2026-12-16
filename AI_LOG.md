@@ -211,3 +211,26 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > **Two things the hook can't do:**
 > - **Other AI tools:** it only sees Claude Code used in this project. If someone in your group uses ChatGPT, Copilot or claude.ai, it won't be logged, and the brief asks you to declare all AI use in the appendix.
 > - **Subscription plans:** the log o [...]
+
+### 2026-12-16 14:35 - AdriMaze
+
+**Prompt:**
+
+> install modules that are needed to run
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> The notebook now runs in both of your Python versions. The only missing module was `jinja2`, used to display the statistics tables, and I installed it for Python 3.13.
+>
+> | Python | Before | Now |
+> |---|---|---|
+> | **3.14** | Had everything | All 45 code cells run |
+> | **3.13** | `jinja2` missing | All 45 code cells run |
+>
+> I compared the two: the tables and printed results show the same numbers.
+>
+> **To run it in VS Code:** open [project-44/eda.ipynb](project-44/eda.ipynb), click **Select Kernel** at the top right, choose **Python Environments**, then **Python 3.14** (or 3.13), and click **Run All**. Don't pick **3.9**, the one that comes with macOS: it has none of the modules.
+>
+> If you still get an [...]
