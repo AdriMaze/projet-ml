@@ -93,3 +93,26 @@
 > **If the pull fails** (no internet, or a conflict), both you and I get a warning, and your files and commits are kept. I'll sort it out with you before changing anything.
 >
 > **The log is now one file per person.** In testing, when two people used Claude at the same time, their entries go [...]
+
+### 2026-12-16 14:20 - AdriMaze
+
+**Prompt:**
+
+> okay now start by doing all the data vizualisation, statistics, it must be very complete and in a separate file
+
+### 2026-12-16 14:21 - AdriMaze
+
+**Prompt:**
+
+> also, add detailed explanations in the code as comments (in the notebook) for how it works
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> The full data analysis is in its own notebook, [project-44/eda.ipynb](project-44/eda.ipynb): 45 code cells and 50 figures, plus tables. Every cell has run and the results are saved in it, so you can read it without running anything. Comments in the code explain how each step works and why. It's pushed to GitHub.
+>
+> **It covers:** missing values, consistency checks, the target, every group of variables (persons, jobs, retirees, sport clubs, geography), statistical tests, links between variables, interactions, learning set vs test set, and extreme values.
+>
+> **What matters most for the model:**
+> - **The target is very skewed.** The 1% highest values make up 32% of the variance, so they will weigh h [...]
