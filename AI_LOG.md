@@ -73,3 +73,22 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > Two small exceptions:
 > - If you interrupt me before I finish, your prompt is logged but my reply may be missing.
 > - Images y [...]
+
+### 2026-12-16 14:15 - AdriMaze
+
+**Prompt:**
+
+> does it also apply the task, and pull / push automatically?
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> Yes. When you ask for a task, I pull the latest version, do the work, then commit and push it, without you having to ask. Two different mechanisms handle this:
+>
+> | What | Who does it | How reliable |
+> |---|---|---|
+> | Committing and pushing the AI log | The hook script | Automatic after each completed reply |
+> | Pulling, doing the task, committing and pushing the work | Me, following [CLAUDE.md](CLAUDE.md) | Standing instructions I follow, but not enforced by a script |
+>
+> So if I ever forgot to push your work, the hook wouldn't commit it for you, because it only commits the log. You can check with `git status`: it should show no uncommitted files and say the branch is up to date with `origin/main [...]
