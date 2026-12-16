@@ -1,0 +1,13 @@
+Code,Libellé
+"d_1","Pas de scolarité ou arrêt avant la fin du primaire"
+"d_2","Aucun diplôme et scolarité interrompue à la fin du primaire ou avant la fin du collège"
+"d_3","Aucun diplôme et scolarité jusqu’à la fin du collège ou au-delà"
+"d_1_1","CEP (certificat d’études primaires)"
+"d_1_2","BEPC, brevet élémentaire, brevet des collèges, DNB"
+"d_1_3","CAP, BEP ou diplôme de niveau équivalent"
+"d_1_4","Baccalauréat général ou technologique, brevet supérieur, capacité en droit, DAEU, ESEU"
+"d_1_5","Baccalauréat professionnel, brevet professionnel, de technicien ou d’enseignement, diplôme équivalent"
+"d_1_6","BTS, DUT, Deug, Deust, diplôme de la santé ou du social de niveau bac+2, diplôme équivalent"
+"d_1_7","Licence, licence pro, maîtrise, diplôme équivalent de niveau bac+3 ou bac+4"
+"d_1_8","Master, DEA, DESS, diplôme grande école niveau bac+5, doctorat de santé"
+"d_1_9","Doctorat de recherche (hors santé)"

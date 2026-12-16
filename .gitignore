@@ -1,0 +1,10 @@
+.DS_Store
+project-44.zip
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.Rhistory
+.RData
+.Rproj.user/
+catboost_info/
+.env
