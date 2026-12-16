@@ -234,3 +234,26 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > **To run it in VS Code:** open [project-44/eda.ipynb](project-44/eda.ipynb), click **Select Kernel** at the top right, choose **Python Environments**, then **Python 3.14** (or 3.13), and click **Run All**. Don't pick **3.9**, the one that comes with macOS: it has none of the modules.
 >
 > If you still get an [...]
+
+### 2026-12-16 14:45 - AdriMaze
+
+**Prompt:**
+
+> yes, install them in Python 3.14
+
+**Tool / model:** Claude Code, `claude-opus-5-5`
+
+**Reply (start):**
+
+> All four modules are installed in Python 3.14 and working. I trained a small test model with each, and they also run alongside scikit-learn.
+>
+> | Module | Version |
+> |---|---|
+> | `lightgbm` | 4.7.0 |
+> | `xgboost` | 3.4.1 |
+> | `catboost` | 1.2.10 |
+> | `shap` | 0.54.1 |
+>
+> **One extra install:** `lightgbm` and `xgboost` first failed to load because they need `libomp`, a macOS system library that pip doesn't provide. I added it with Homebrew, without updating your other Homebrew packages. To remove it later, run `brew uninstall libomp`, but those two modules would stop working.
+>
+> **If the notebook is already open,** click **Restart** at the top so it picks up the new modules, and keep **Python 3.14** sel [...]
