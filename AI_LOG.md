@@ -422,3 +422,23 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > `project-44/report.pdf` will show boxes with file names where the figures and tables go, because the `figures/` and `tables/` folders don't exist yet. Your template does this on purpose.
 >
 > I also added LaTeX's temporary files (`.aux`, `.fls`, etc.) to [.gitignore](.gitignore) and pushed it, so the auto-save doesn't commit them. `report.pdf` isn't ignored, so the auto-save will commit it. I didn't change `report.tex`.
+
+### 2026-12-27 18:36 - AdriMaze
+
+**Prompt:**
+
+> do it yourself, it doesn't work
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply:**
+
+> Your PDF now exists, and I opened it in VS Code: [project-44/report.pdf](project-44/report.pdf).
+>
+> - **Why the shortcut failed:** VS Code had no active editor when you ran the build command, probably because the cursor was in the Claude panel. My instructions didn't stress that enough.
+> - **What I fixed:** I built the PDF myself, then got LaTeX Workshop to look for the main file again. Its log now says `Found root file from active editor: report.tex`, so the error that blocked every save is gone.
+> - **What to do now:** click in `report.tex` and press Cmd+S. The PDF should update in its tab. I couldn't test a real save from here, so tell me if it doesn't.
+>
+> **PDF not on GitHub:** I changed my mind about letting the auto-save commit `report.pdf`, and it's now in [.gitignore](.gitignore). It changes on every save, so it would cause conflicts between you and Louis. Each of you builds your own copy from `report.tex`. If you want the final version on GitHub when you submit, I can add it then.
+>
+> If VS Code is showing a message about trusting a file called `refresh.tex` or `refresh2.tex`, or has a tab open for one, just close it. Those were my temporary files, and I've deleted them.
