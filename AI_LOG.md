@@ -442,3 +442,32 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > **PDF not on GitHub:** I changed my mind about letting the auto-save commit `report.pdf`, and it's now in [.gitignore](.gitignore). It changes on every save, so it would cause conflicts between you and Louis. Each of you builds your own copy from `report.tex`. If you want the final version on GitHub when you submit, I can add it then.
 >
 > If VS Code is showing a message about trusting a file called `refresh.tex` or `refresh2.tex`, or has a tab open for one, just close it. Those were my temporary files, and I've deleted them.
+
+### 2026-12-27 19:12 - AdriMaze
+
+**Prompt:**
+
+> i don't get why the tables and figures called in my tex are not generating in my pdf
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply:**
+
+> Your LaTeX is fine: **the files it calls don't exist**. `report.tex` looks for them in `project-44/figures/` and `project-44/tables/`, but neither folder exists on your Mac or on GitHub.
+>
+> Your `\fig` and `\tab` commands ([report.tex:15-20](project-44/report.tex#L15-L20)) print a box with the file name when a file is missing, which is why you get boxes and no error. The plots and tables in [eda.ipynb](project-44/eda.ipynb) only show inside the notebook, because no cell saves them to disk.
+>
+> The report needs 16 files:
+>
+> | Files | Status |
+> |---|---|
+> | Tables `files`, `checks`, `effects`<br>Figure `target_distribution` | Already computed in the notebook, so they only need exporting |
+> | Figure `city_age` | Both halves exist as separate plots and need combining into one figure |
+> | Tables `features`, `missing` | They describe your preprocessing choices, so you need to write them |
+> | Tables `grid`, `models`, `ablation`, `performance`, `subgroups`<br>Figures `predicted_vs_actual`, `residuals_vs_predicted`, `shap_beeswarm`, `shap_waterfalls` | Can't be made yet: there is no modelling code in the repo |
+>
+> So the first five can be fixed now, and the rest will stay as boxes until the preprocessing and models are done. Once a file exists under the right name, it replaces its box the next time you build the PDF.
+>
+> I haven't changed anything. For the first five, I'd add export code to the notebook, using `savefig` for figures and `to_latex` for tables. The brief bans AI from writing the report, so I'd only export your computed results and leave the captions and text to you.
+>
+> Do you want me to add that export code to `eda.ipynb`, run the notebook to create the five files, then commit and push them?
