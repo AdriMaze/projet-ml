@@ -37,27 +37,17 @@
 \label{sec:data}
 
 \subsection{Files and joins}
-% - files used, key, type of join and why
-% - external data: which ones, or none (question asked by the brief)
-\begin{table}[htbp]
-    \centering
-    \caption{CAPTION} % persons per file, learning and test sets
-    \label{tab:files}
-    \tab{files}
-\end{table}
+
+The main learning file contains $25,023$ people, and
+the test file $75,065$ people. All other files
+are joined on `person_id`.
 
 \subsection{Consistency checks and corrections}
-% - what was checked, what was corrected, how many persons
-% - order of trust: main file > job type > detailed job
+
+
 
 \subsection{Target and exploratory findings}
-% - only the findings that led to a modelling decision, and which decision
-\begin{figure}[htbp]
-    \centering
-    \fig{target_distribution}
-    \caption{CAPTION}
-    \label{fig:target}
-\end{figure}
+
 
 % ======================================================================
 \section{Preprocessing}
