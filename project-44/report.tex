@@ -38,16 +38,82 @@
 
 \subsection{Files and joins}
 
-The main learning file contains $25,023$ people, and
-the test file $75,065$ people. All other files
-are joined on \texttt{person\_id}. City files are
-joined on \texttt{insee\_code}.
+The main file describes 25,023 persons in the learning set and 75,065 in the test set, with one row per person and
+no missing value. Six other files complete it (Table~\ref{tab:files}). We joined them
+on \texttt{person\_id}. The type, coordinates, population, department and region of the city of residence were added through
+\texttt{insee\_code}. Every person was matched to a city, and the joins neither lost nor duplicated any row. No external data were used.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Persons described in each file.}
+    \label{tab:files}
+    \tab{files}
+\end{table}
+
+Each additional file covers only the persons it concerns, so most absences are expected: a student has no pension, and a
+retired person has no current salary.
+
+Two groups are exceptions. In the learning set, 1,031 persons have an employee job type but no job description, and 1,166 retired persons have no
+known pension. We handle that in section~\ref{sec:preprocessing}.
 
 \subsection{Consistency checks and corrections}
 
+We looked for contradictions between the files and for impossible values (Table~\ref{tab:checks}). The files agree on who works, who is
+self-employed and who is retired. The only contradictions concern the contract type of a few apprentices and paid interns: 5 persons in the learning
+set and 12 in the test set. Since the job type file is more reliable than the detailed job file, we corrected the contract. Apprentices
+received an apprenticeship contract (\texttt{APP}), and interns received the category of all the other paid interns (\texttt{AUT}).
 
+\begin{table}[htbp]
+    \centering
+    \caption{Number of persons failing each consistency check, before correction.}
+    \label{tab:checks}
+    \tab{checks}
+\end{table}
+
+We kept the extreme and capped values, even though they are unusual, they are possible, and similar values occur in the test set.
 
 \subsection{Target and exploratory findings}
+
+The target ranges from 11.8 to 966.8, with a median of 98.8 and a mean of 112.3. Its distribution has a long right tail (Figure~\ref{fig:target}), as
+the 1\% of persons with the highest targets account for 32\% of the total variance. The $R^2$ therefore depends heavily on a few persons, which
+is why we stratify the folds on the target. The logarithm makes the distribution almost symmetric, with a skewness of 0.10 instead of 2.77, so
+Section~\ref{sec:selection} compares models fitted on the target and on its logarithm.
+
+\begin{figure}[htbp]
+    \centering
+    \fig{target_distribution}
+    \caption{Distribution of the target and of its logarithm in the learning set. The vertical line is the median.}
+    \label{fig:target}
+\end{figure}
+
+With this many persons, almost every variable is significantly linked to the target, so we compared effect sizes rather than p-values
+(Table~\ref{tab:effects}). Variables that most matter are: city type (52.6 median target in the \emph{sous-pr\'efectures} and at least 94.7 in every other
+type of city), diploma, but not through its level (persons with a bac+3 or bac+4 degree have a median of 155.3,
+against 95.8 at bac+5). We therefore keep the diploma as a category in addition to its rank.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Strength of the link between categorical variables and the target (Kruskal--Wallis epsilon squared, categories of at least 10 persons). Jobs and clubs are measured only among the persons concerned.}
+    \label{tab:effects}
+    \tab{effects}
+\end{table}
+
+Some effects change from one subgroup to another. The target increases with age among retired persons
+(Spearman correlation of $0.53$) but tends to decrease in the three other subgroups ($-0.12$ to $-0.19$), as Figure~\ref{fig:cityage} shows.
+Over the whole population the two trends nearly cancel out ($-0.08$). All these observations favor a model that captures interactions, which inclines
+us to use boosting methods.
+
+\begin{figure}[htbp]
+    \centering
+    \fig{city_age}
+    \caption{Target by city type (left) and median target by age in each subgroup (right). Medians based on fewer than 30 persons are hidden.}
+    \label{fig:cityage}
+\end{figure}
+
+Finally, the learning and test sets are very similar. None of the 11 numeric variables differs significantly
+between them, and the gaps between categorical variables are close to those of a random split. Cross-validation on the learning set
+should thus reflect the performance on the test set. However, 22\% of the persons of the test set live in a city that is
+absent from the learning set, so we describe cities by their type, population and coordinates instead of their code.
 
 
 % ======================================================================
