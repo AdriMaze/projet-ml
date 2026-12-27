@@ -275,3 +275,22 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > **To fix it:**
 > 1. Open the notebook and click the kernel name at the top right (`.venv (3.14.2)`).
 > 2. Choose **Python 3.14** from `/Library/Frameworks/Python.framework/Versions/3.14`, or `/usr/local/bin/python3`. I checked that this one has everything: `matplotlib`, `pandas`, `scikit-learn`, `lightgbm`, `xgboost`, `ca [...]
+
+### 2026-12-27 16:27 - AdriMaze
+
+**Prompt:**
+
+> tu penses bien a tout mettre dans le log hein a chaque interaction
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply (start):**
+
+> Oui, et c'est automatique : je viens de vérifier, tes deux messages d'aujourd'hui (16:24 et 16:27) sont bien dans [AI_LOG.md](AI_LOG.md).
+>
+> - **Quand tu envoies un message :** la date, ton nom et ton prompt sont ajoutés au log.
+> - **Quand j'ai fini de répondre :** le modèle utilisé et le début de ma réponse sont ajoutés, puis tout est commité et poussé sur GitHub. La réponse à ton message actuel apparaîtra donc à la fin de ce tour.
+>
+> **Les limites à connaître :**
+> - **Réponses coupées :** seuls les 700 premiers caractères de mes réponses sont gardés. Tes prompts sont enregistrés en entier, sauf les adresses e-mail et les tokens, qui sont masqués.
+> - **Interruptions :** si tu m'arrêtes en pleine r [...]
