@@ -342,3 +342,33 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > I don't think the EDA needs a chart for each of these, since the tests already measure how strongly they relate to `target`. Leaving out a chart doesn't mean dropping the variable: they can all still go into the model.
 >
 > If you'd like the retirees section to be as detailed as the jobs one, I can add the missing charts.
+
+### 2026-12-27 17:45 - AdriMaze
+
+**Prompt:**
+
+> make it so that everytime i save the doc it always automatically:
+> - pull if something was changed
+> - commit and push after tjhat
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply:**
+
+> The sync is set up and pushed, but **you need to turn it on once**. Press `Cmd+Shift+P`, choose "Developer: Reload Window", then click **Allow** when VS Code asks about automatic tasks. If it doesn't ask, run "Tasks: Manage Automatic Tasks" from the same menu and allow them there. After that it starts whenever you open this folder.
+>
+> Within a few seconds of each save of [report.tex](project-44/report.tex), it:
+> 1. commits the report, and only that file
+> 2. pulls if GitHub has something new
+> 3. pushes
+>
+> I put the commit before the pull, the reverse of what you asked. The result on GitHub is the same, but a conflict can't damage the text you just saved.
+>
+> - **If something goes wrong:** you get a Mac notification. If you're offline, it retries every minute. If you and someone else changed the same lines, your version stays committed on your Mac and nothing is pushed until the conflict is resolved; ask me to do that.
+> - **Testing:** I tried it on throwaway copies with a normal save, a change from someone else, a conflict and being offline, and all four worked. I haven't tested the automatic start in VS Code, since that needs your click.
+> - **Other files:** your notebook and other files aren't synced on save. They're still saved at the end of each Claude reply, as before.
+> - **Your teammates:** they get this when they pull, and VS Code will ask them for the same permission. It works on Mac and Linux, but not Windows.
+>
+> **Error in the report:** `\usepackage{captions}` will stop it compiling, because that package isn't in your LaTeX installation. You probably meant `\usepackage{caption}`, which is. I left it alone.
+>
+> The script is [sync_on_save.py](.vscode/sync_on_save.py), and [tasks.json](.vscode/tasks.json) is what starts it.
