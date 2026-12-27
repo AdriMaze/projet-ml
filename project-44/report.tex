@@ -10,6 +10,7 @@
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+\usepackage{float}
 
 
 \newcommand{\fig}[2][\linewidth]{%
@@ -43,7 +44,7 @@ no missing value. Six other files complete it (Table~\ref{tab:files}). We joined
 on \texttt{person\_id}. The type, coordinates, population, department and region of the city of residence were added through
 \texttt{insee\_code}. Every person was matched to a city, and the joins neither lost nor duplicated any row. No external data were used.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Persons described in each file.}
     \label{tab:files}
@@ -63,7 +64,7 @@ self-employed and who is retired. The only contradictions concern the contract t
 set and 12 in the test set. Since the job type file is more reliable than the detailed job file, we corrected the contract. Apprentices
 received an apprenticeship contract (\texttt{APP}), and interns received the category of all the other paid interns (\texttt{AUT}).
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Number of persons failing each consistency check, before correction.}
     \label{tab:checks}
@@ -79,7 +80,7 @@ the 1\% of persons with the highest targets account for 32\% of the total varian
 is why we stratify the folds on the target. The logarithm makes the distribution almost symmetric, with a skewness of 0.10 instead of 2.77, so
 Section~\ref{sec:selection} compares models fitted on the target and on its logarithm.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \fig{target_distribution}
     \caption{Distribution of the target and of its logarithm in the learning set. The vertical line is the median.}
@@ -91,7 +92,7 @@ With this many persons, almost every variable is significantly linked to the tar
 type of city), diploma, but not through its level (persons with a bac+3 or bac+4 degree have a median of 155.3,
 against 95.8 at bac+5). We therefore keep the diploma as a category in addition to its rank.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Strength of the link between categorical variables and the target (Kruskal--Wallis epsilon squared, categories of at least 10 persons). Jobs and clubs are measured only among the persons concerned.}
     \label{tab:effects}
@@ -103,7 +104,7 @@ Some effects change from one subgroup to another. The target increases with age 
 Over the whole population the two trends nearly cancel out ($-0.08$). All these observations favor a model that captures interactions, which inclines
 us to use boosting methods.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \fig{city_age}
     \caption{Target by city type (left) and median target by age in each subgroup (right). Medians based on fewer than 30 persons are hidden.}
@@ -122,7 +123,7 @@ absent from the learning set, so we describe cities by their type, population an
 
 \subsection{Feature engineering}
 % - features created and why; variables left out and why
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{CAPTION} % created features: name, source, definition
     \label{tab:features}
@@ -133,7 +134,7 @@ absent from the learning set, so we describe cities by their type, population an
 % - does not exist / exists but unknown: definition of each case
 % - what EACH model receives in each case
 % - what the library does internally, if you rely on it
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{CAPTION} % rows = models, columns = the two cases
     \label{tab:missing}
@@ -153,7 +154,7 @@ absent from the learning set, so we describe cities by their type, population an
 
 \subsection{Candidate models and meta-parameters}
 % - models tested, search method, budget, ranges, selected values
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{CAPTION} % model, meta-parameter, range, value per outer fold, final value
     \label{tab:grid}
@@ -163,7 +164,7 @@ absent from the learning set, so we describe cities by their type, population an
 \subsection{Comparison and final model}
 % - results on the same folds, choice and justification
 % - log or raw target, back-transformation
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{CAPTION} % model, R2 (mean and variability), RMSE, MAE
     \label{tab:models}
@@ -172,7 +173,7 @@ absent from the learning set, so we describe cities by their type, population an
 
 \subsection{Effect of the groups of features}
 % - performances with and without each group
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{CAPTION}
     \label{tab:ablation}
@@ -187,7 +188,7 @@ absent from the learning set, so we describe cities by their type, population an
 % - REQUIRED: explicit sentence giving the expected R2 (same number as estimate.txt)
 % - how it was obtained, which predictions were used and why they are reliable
 % - R2, RMSE, MAE with their variability
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{CAPTION}
     \label{tab:performance}
@@ -195,7 +196,7 @@ absent from the learning set, so we describe cities by their type, population an
 \end{table}
 
 \subsection{Predictions and residuals}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}{0.48\linewidth}\centering \fig{predicted_vs_actual}\end{minipage}\hfill
     \begin{minipage}{0.48\linewidth}\centering \fig{residuals_vs_predicted}\end{minipage}
@@ -205,7 +206,7 @@ absent from the learning set, so we describe cities by their type, population an
 
 \subsection{Performance by subgroup}
 % - employees, other workers, retired persons, persons without a job
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{CAPTION}
     \label{tab:subgroups}
@@ -214,7 +215,7 @@ absent from the learning set, so we describe cities by their type, population an
 
 \subsection{Variable importance}
 % - permutation importance or SHAP beeswarm, commented
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \fig[0.8\linewidth]{shap_beeswarm}
     \caption{CAPTION}
@@ -223,7 +224,7 @@ absent from the learning set, so we describe cities by their type, population an
 
 \subsection{Largest errors}
 % - who they are, what they share, waterfall plots of a few of them
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \fig[0.8\linewidth]{shap_waterfalls}
     \caption{CAPTION}
