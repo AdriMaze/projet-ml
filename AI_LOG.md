@@ -257,3 +257,21 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > **One extra install:** `lightgbm` and `xgboost` first failed to load because they need `libomp`, a macOS system library that pip doesn't provide. I added it with Homebrew, without updating your other Homebrew packages. To remove it later, run `brew uninstall libomp`, but those two modules would stop working.
 >
 > **If the notebook is already open,** click **Restart** at the top so it picks up the new modules, and keep **Python 3.14** sel [...]
+
+### 2026-12-27 16:24 - AdriMaze
+
+**Prompt:**
+
+> yo i am back
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply (start):**
+
+> Welcome back! The repo is in sync with GitHub, but your notebook is currently running on the wrong Python.
+>
+> **What happened:** [eda.ipynb](project-44/eda.ipynb) was last run with the project's `.venv`, which doesn't have `matplotlib`. The first code cell failed with `No module named 'matplotlib'`. None of your code changed, and the results from the other cells are still there.
+>
+> **To fix it:**
+> 1. Open the notebook and click the kernel name at the top right (`.venv (3.14.2)`).
+> 2. Choose **Python 3.14** from `/Library/Frameworks/Python.framework/Versions/3.14`, or `/usr/local/bin/python3`. I checked that this one has everything: `matplotlib`, `pandas`, `scikit-learn`, `lightgbm`, `xgboost`, `ca [...]
