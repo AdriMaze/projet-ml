@@ -294,3 +294,19 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > **Les limites à connaître :**
 > - **Réponses coupées :** seuls les 700 premiers caractères de mes réponses sont gardés. Tes prompts sont enregistrés en entier, sauf les adresses e-mail et les tokens, qui sont masqués.
 > - **Interruptions :** si tu m'arrêtes en pleine r [...]
+
+### 2026-12-27 16:28 - AdriMaze
+
+**Prompt:**
+
+> oui enleve la limite, ça sera utile pour toi comme pour moi
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply:**
+
+> C'est fait : la limite est enlevée, et mes réponses seront gardées en entier dans [AI_LOG.md](AI_LOG.md) à partir de celle-ci. J'ai testé avec une réponse de 5 000 caractères sur une copie à part, puis poussé la modification sur GitHub.
+>
+> - **Message final seulement :** le log garde ma réponse finale complète, mais pas les petits messages que j'écris en cours de travail ni les commandes que je lance. Les changements de code restent visibles dans l'historique git.
+> - **Anciennes réponses :** celles d'avant restent coupées. Je peux essayer de les compléter à partir de l'historique des conversations gardé sur ton Mac, si tu veux.
+> - **Travail en groupe :** les autres auront cette version dès leur prochain pull, qui se fait automatiquement à leur prochain message dans Claude Code.
