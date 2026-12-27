@@ -2,7 +2,7 @@
 
 UserPromptSubmit: pulls the latest version, then writes the prompt to the log.
 --merge (called by git): merges two versions of the log entry by entry.
-Stop: adds the model and the start of the reply, then commits any remaining work, commits the log, and pushes.
+Stop: adds the model and the full final reply, then commits any remaining work, commits the log, and pushes.
 """
 import json
 import os
@@ -15,7 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LOG = "AI_LOG.md"
 MARKER = "## Automatic entries\n"  # the hooks only write below this line
-MAX_REPLY = 700
 MAX_FILE_MB = 50  # GitHub refuses files over 100 MB, which would block every later push
 SECRET = re.compile(r"(^|/)(\.env(\..+)?|credentials\.json|settings\.local\.json|id_rsa|id_ed25519|.+\.pem)$")
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
@@ -134,10 +133,8 @@ def on_stop(event):
     heading, _, title = (pending.read_text(encoding="utf-8") if pending.exists() else "").rpartition("\n")
     if pending.exists():
         reply = clean(event.get("last_assistant_message") or "")
-        if len(reply) > MAX_REPLY:
-            reply = reply[:MAX_REPLY].rstrip() + " [...]"
         write_reply(heading, f"\n**Tool / model:** Claude Code, `{model_used(event)}`\n\n"
-               f"**Reply (start):**\n\n{quote(reply)}\n")
+               f"**Reply:**\n\n{quote(reply)}\n")
         pending.unlink()
     if busy():
         return "Nothing was committed or pushed: a merge, rebase or conflict is in progress."
