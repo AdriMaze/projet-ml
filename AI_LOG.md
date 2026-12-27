@@ -310,3 +310,35 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > - **Message final seulement :** le log garde ma réponse finale complète, mais pas les petits messages que j'écris en cours de travail ni les commandes que je lance. Les changements de code restent visibles dans l'historique git.
 > - **Anciennes réponses :** celles d'avant restent coupées. Je peux essayer de les compléter à partir de l'historique des conversations gardé sur ton Mac, si tu veux.
 > - **Travail en groupe :** les autres auront cette version dès leur prochain pull, qui se fait automatiquement à leur prochain message dans Claude Code.
+
+### 2026-12-27 17:18 - AdriMaze
+
+**Prompt:**
+
+> in the eda, did you use all variables present in the csv's of the teacher?
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply:**
+
+> **Yes, every variable describing the people is used at least once in the EDA**, across all the learn, test and city files. I compared the columns of every CSV with the notebook's code.
+>
+> **Only two things aren't used, and neither loses information:**
+> - `Categorie` in `code_club.csv`: this is just the category's code. The notebook uses its label, `Nom catégorie`, instead.
+> - `example_predictions.csv`: this is the teacher's example submission file, not data to explore.
+>
+> **Some variables are covered less than others.** These are in the summary table, the statistical tests and the learn/test comparison, but have no detailed chart against `target`:
+>
+> | Topic | Variables |
+> |---|---|
+> | Last job of retirees | contract type, job category, working conditions, company size, job description |
+> | Departments of work | current job department, last job department, `former_department` |
+> | Retirement | `retirement_age` (histogram and correlations only) |
+>
+> The current job department is also compared with the home department, through `works_elsewhere`.
+>
+> **Some columns are renamed in the notebook**, so searching for the original name may find nothing. For example, `working_hours` becomes `job_working_hours` for the current job and `last_working_hours` for a retiree's last job.
+>
+> I don't think the EDA needs a chart for each of these, since the tests already measure how strongly they relate to `target`. Leaving out a chart doesn't mean dropping the variable: they can all still go into the model.
+>
+> If you'd like the retirees section to be as detailed as the jobs one, I can add the missing charts.
