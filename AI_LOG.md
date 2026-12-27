@@ -372,3 +372,29 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > **Error in the report:** `\usepackage{captions}` will stop it compiling, because that package isn't in your LaTeX installation. You probably meant `\usepackage{caption}`, which is. I left it alone.
 >
 > The script is [sync_on_save.py](.vscode/sync_on_save.py), and [tasks.json](.vscode/tasks.json) is what starts it.
+
+### 2026-12-27 17:49 - AdriMaze
+
+**Prompt:**
+
+> it's done, now when i save using command + s it's gonna push and commit right?
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply:**
+
+> **Not yet.** The sync has never started on your Mac: your save at 17:49:59 is only on your computer. VS Code doesn't seem to have reloaded, and automatic tasks still aren't allowed.
+>
+> **1. Start it now**
+> - Press `Cmd+Shift+P`, type **Tasks: Run Task** and press Enter.
+> - Choose **Sync report on save**. If it asks about scanning the output, choose "Continue without scanning".
+>
+> It will sync the save that's waiting straight away.
+>
+> **2. Make it start by itself from now on**
+> - Press `Cmd+Shift+P`, type **Tasks: Manage Automatic Tasks** and press Enter.
+> - Choose **Allow Automatic Tasks**. This applies to every folder you trust in VS Code, not just this one.
+>
+> After step 1, yes: each `Cmd+S` on `report.tex` will commit and push within a few seconds, as long as VS Code stays open on this folder. Without step 2, you'd have to repeat step 1 each time you open it.
+>
+> Tell me when you've done it and I'll check that it's running and that your save reached GitHub.
