@@ -398,3 +398,27 @@ is that not possible to make the AI log so that it's an automatic mech to update
 > After step 1, yes: each `Cmd+S` on `report.tex` will commit and push within a few seconds, as long as VS Code stays open on this folder. Without step 2, you'd have to repeat step 1 each time you open it.
 >
 > Tell me when you've done it and I'll check that it's running and that your save reached GitHub.
+
+### 2026-12-27 18:33 - AdriMaze
+
+**Prompt:**
+
+> why doesn't it produce a pdf ?
+
+**Tool / model:** Claude Code, `claude-opus-5-6`
+
+**Reply:**
+
+> The problem is in VS Code, not in your LaTeX. `report.tex` compiles without errors when I run it from the terminal.
+>
+> **Cause:** the LaTeX Workshop extension only looks for the main file when you first open a `.tex` file. When you opened `report.tex` at 17:42, it found no `\documentclass`, most likely because the file was still empty. Saving doesn't make it look again, so every save since then has failed silently. Its log says `Cannot find LaTeX root file`.
+>
+> **Fix (once):** with `report.tex` open and your cursor in it, do a manual build, which makes it search again:
+> - Press **Cmd+Option+B**, or press Cmd+Shift+P and choose **LaTeX Workshop: Build LaTeX project**.
+> - Then press **Cmd+Option+V** to see the PDF.
+>
+> After that, Cmd+S should build the PDF each time. If it doesn't, press Cmd+Shift+P and choose **Developer: Reload Window**, then save again.
+>
+> `project-44/report.pdf` will show boxes with file names where the figures and tables go, because the `figures/` and `tables/` folders don't exist yet. Your template does this on purpose.
+>
+> I also added LaTeX's temporary files (`.aux`, `.fls`, etc.) to [.gitignore](.gitignore) and pushed it, so the auto-save doesn't commit them. `report.pdf` isn't ignored, so the auto-save will commit it. I didn't change `report.tex`.
