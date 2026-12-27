@@ -11,6 +11,202 @@
 \usepackage{caption}
 \usepackage[hidelinks]{hyperref}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand{cmd}{def}
+\newcommand{\fig}[2][\linewidth]{%
+  \IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{figures/#2.pdf}}%
+  {\fbox{\parbox[c][3.5cm][c]{0.8\linewidth}{\centering\texttt{figures/\detokenize{#2}.pdf}}}}}
+\newcommand{\tab}[1]{%
+  \IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}%
+  {\fbox{\parbox[c][2cm][c]{0.8\linewidth}{\centering\texttt{tables/\detokenize{#1}.tex}}}}}
+
+\title{Report on the performance of the model on $\log(\text{target})$}
+\author{Louis Drogo \and Adriel Mazère}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+
+
+\begin{abstract}
+    Blabla
+\end{abstract}
+
+% ======================================================================
+\section{Data}
+\label{sec:data}
+
+\subsection{Files and joins}
+% - files used, key, type of join and why
+% - external data: which ones, or none (question asked by the brief)
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION} % persons per file, learning and test sets
+    \label{tab:files}
+    \tab{files}
+\end{table}
+
+\subsection{Consistency checks and corrections}
+% - what was checked, what was corrected, how many persons
+% - order of trust: main file > job type > detailed job
+
+\subsection{Target and exploratory findings}
+% - only the findings that led to a modelling decision, and which decision
+\begin{figure}[htbp]
+    \centering
+    \fig{target_distribution}
+    \caption{CAPTION}
+    \label{fig:target}
+\end{figure}
+
+% ======================================================================
+\section{Preprocessing}
+\label{sec:preprocessing}
+
+\subsection{Feature engineering}
+% - features created and why; variables left out and why
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION} % created features: name, source, definition
+    \label{tab:features}
+    \tab{features}
+\end{table}
+
+\subsection{Missing information}
+% - does not exist / exists but unknown: definition of each case
+% - what EACH model receives in each case
+% - what the library does internally, if you rely on it
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION} % rows = models, columns = the two cases
+    \label{tab:missing}
+    \tab{missing}
+\end{table}
+
+\subsection{Steps fitted inside the resampling loop}
+% - target encoding, imputation, rare categories, feature selection
+
+% ======================================================================
+\section{Model selection}
+\label{sec:selection}
+
+\subsection{Resampling scheme}
+% - outer and inner folds, stratification, what each level is used for
+% - no definition of cross-validation (the brief asks for none)
+
+\subsection{Candidate models and meta-parameters}
+% - models tested, search method, budget, ranges, selected values
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION} % model, meta-parameter, range, value per outer fold, final value
+    \label{tab:grid}
+    \tab{grid}
+\end{table}
+
+\subsection{Comparison and final model}
+% - results on the same folds, choice and justification
+% - log or raw target, back-transformation
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION} % model, R2 (mean and variability), RMSE, MAE
+    \label{tab:models}
+    \tab{models}
+\end{table}
+
+\subsection{Effect of the groups of features}
+% - performances with and without each group
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION}
+    \label{tab:ablation}
+    \tab{ablation}
+\end{table}
+
+% ======================================================================
+\section{Assessment of the final model}
+\label{sec:assessment}
+
+\subsection{Expected performance on new data}
+% - REQUIRED: explicit sentence giving the expected R2 (same number as estimate.txt)
+% - how it was obtained, which predictions were used and why they are reliable
+% - R2, RMSE, MAE with their variability
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION}
+    \label{tab:performance}
+    \tab{performance}
+\end{table}
+
+\subsection{Predictions and residuals}
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\linewidth}\centering \fig{predicted_vs_actual}\end{minipage}\hfill
+    \begin{minipage}{0.48\linewidth}\centering \fig{residuals_vs_predicted}\end{minipage}
+    \caption{CAPTION} % left: predicted vs actual (log scales); right: residuals vs predicted
+    \label{fig:residuals}
+\end{figure}
+
+\subsection{Performance by subgroup}
+% - employees, other workers, retired persons, persons without a job
+\begin{table}[htbp]
+    \centering
+    \caption{CAPTION}
+    \label{tab:subgroups}
+    \tab{subgroups}
+\end{table}
+
+\subsection{Variable importance}
+% - permutation importance or SHAP beeswarm, commented
+\begin{figure}[htbp]
+    \centering
+    \fig[0.8\linewidth]{shap_beeswarm}
+    \caption{CAPTION}
+    \label{fig:shap}
+\end{figure}
+
+\subsection{Largest errors}
+% - who they are, what they share, waterfall plots of a few of them
+\begin{figure}[htbp]
+    \centering
+    \fig[0.8\linewidth]{shap_waterfalls}
+    \caption{CAPTION}
+    \label{fig:errors}
+\end{figure}
+
+% ======================================================================
+\section{Conclusion}
+% Optional. Main limits and possible improvements, in a few sentences.
+
+% ======================================================================
+\clearpage
+\appendix
+
+\section{Contribution statement}
+% One or two lines per member of the group.
+\begin{description}
+    \item[AUTHOR 1]
+    \item[AUTHOR 2]
+    \item[AUTHOR 3]
+\end{description}
+
+\section{Use of AI tools}
+% Tool and model (name, version), subscription level, what it was used for.
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{llll}
+        \toprule
+        Tool & Model and version & Plan & Used for \\
+        \midrule
+             &                   &      &          \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Representative prompts}
+\begin{itemize}
+    \item % prompt 1
+    \item % prompt 2
+    \item % prompt 3
+\end{itemize}
+
+\end{document}
