@@ -8,3 +8,13 @@ __pycache__/
 .Rproj.user/
 catboost_info/
 .env
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.synctex(busy)
+project-44/report.log
+project-44/report.out
+__latexindent_temp_*
