@@ -20,6 +20,11 @@
   \IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}%
   {\fbox{\parbox[c][2cm][c]{0.8\linewidth}{\centering\texttt{tables/\detokenize{#1}.tex}}}}}
 
+
+% Blank box to replace by your own text: \blank{Motivation}{question} or \blank{Interpretation}{question}
+\newcommand{\blank}[2]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \textbf{#1 (to write):} \textit{#2}\vspace{1.6cm}}}\par\medskip}
+
 \title{Report on the performance of the model on $\log(\text{target})$}
 \author{Louis Drogo \and Adriel Mazère}
 \date{\today}
@@ -130,6 +135,8 @@ absent from the learning set, so we describe cities by their type, population an
     \tab{features}
 \end{table}
 
+\blank{Motivation}{Why these features? Which columns were left out, and why?}
+
 \subsection{Missing information}
 % - does not exist / exists but unknown: definition of each case
 % - what EACH model receives in each case
@@ -141,8 +148,11 @@ absent from the learning set, so we describe cities by their type, population an
     \tab{missing}
 \end{table}
 
+\blank{Motivation}{Why separate the two cases? What does each library do with NaN?}
+
 \subsection{Steps fitted inside the resampling loop}
 % - target encoding, imputation, rare categories, feature selection
+\blank{Motivation}{Which steps are fitted inside the folds, and what would go wrong otherwise?}
 
 % ======================================================================
 \section{Model selection}
@@ -151,6 +161,7 @@ absent from the learning set, so we describe cities by their type, population an
 \subsection{Resampling scheme}
 % - outer and inner folds, stratification, what each level is used for
 % - no definition of cross-validation (the brief asks for none)
+\blank{Motivation}{Why 5 outer and 3 inner folds? Why this stratification?}
 
 \subsection{Candidate models and meta-parameters}
 % - models tested, search method, budget, ranges, selected values
@@ -158,8 +169,10 @@ absent from the learning set, so we describe cities by their type, population an
     \centering
     \caption{CAPTION} % model, meta-parameter, range, value per outer fold, final value
     \label{tab:grid}
-    \tab{grid}
+    \resizebox{\linewidth}{!}{\tab{grid}}
 \end{table}
+
+\blank{Motivation}{Why these models, these ranges and this search method?}
 
 \subsection{Comparison and final model}
 % - results on the same folds, choice and justification
@@ -171,6 +184,17 @@ absent from the learning set, so we describe cities by their type, population an
     \tab{models}
 \end{table}
 
+
+\begin{table}[H]
+    \centering
+    \caption{CAPTION}
+    \label{tab:scale}
+    \tab{target_scale}
+\end{table}
+
+\blank{Interpretation}{What do the two tables show?}
+\blank{Motivation}{Why this final model? Why this scale of the target?}
+
 \subsection{Effect of the groups of features}
 % - performances with and without each group
 \begin{table}[H]
@@ -179,6 +203,8 @@ absent from the learning set, so we describe cities by their type, population an
     \label{tab:ablation}
     \tab{ablation}
 \end{table}
+
+\blank{Interpretation}{Which groups of features matter, which do not?}
 
 % ======================================================================
 \section{Assessment of the final model}
@@ -195,6 +221,8 @@ absent from the learning set, so we describe cities by their type, population an
     \tab{performance}
 \end{table}
 
+\blank{Interpretation}{Expected $R^2$ on new data (required sentence), how it was obtained, and why it is reliable.}
+
 \subsection{Predictions and residuals}
 \begin{figure}[H]
     \centering
@@ -203,6 +231,8 @@ absent from the learning set, so we describe cities by their type, population an
     \caption{CAPTION} % left: predicted vs actual (log scales); right: residuals vs predicted
     \label{fig:residuals}
 \end{figure}
+
+\blank{Interpretation}{Where is the model accurate, where is it not?}
 
 \subsection{Performance by subgroup}
 % - employees, other workers, retired persons, persons without a job
@@ -213,6 +243,8 @@ absent from the learning set, so we describe cities by their type, population an
     \tab{subgroups}
 \end{table}
 
+\blank{Interpretation}{Which subgroups are harder to predict?}
+
 \subsection{Variable importance}
 % - permutation importance or SHAP beeswarm, commented
 \begin{figure}[H]
@@ -222,14 +254,27 @@ absent from the learning set, so we describe cities by their type, population an
     \label{fig:shap}
 \end{figure}
 
+\blank{Interpretation}{Which variables drive the predictions, and in which direction?}
+
 \subsection{Largest errors}
 % - who they are, what they share, waterfall plots of a few of them
+\begin{table}[H]
+    \centering
+    \caption{CAPTION}
+    \label{tab:errors}
+    \tab{errors}
+\end{table}
+
 \begin{figure}[H]
     \centering
-    \fig[0.8\linewidth]{shap_waterfalls}
-    \caption{CAPTION}
+    \fig[0.8\linewidth]{shap_waterfall_1}
+
+    \fig[0.8\linewidth]{shap_waterfall_2}
+    \caption{CAPTION} % largest under-prediction, largest over-prediction
     \label{fig:errors}
 \end{figure}
+
+\blank{Interpretation}{What do the persons with the largest errors have in common?}
 
 % ======================================================================
 \section{Conclusion}
