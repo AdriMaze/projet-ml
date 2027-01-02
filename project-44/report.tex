@@ -135,7 +135,15 @@ absent from the learning set, so we describe cities by their type, population an
     \tab{features}
 \end{table}
 
-\blank{Motivation}{Why these features? Which columns were left out, and why?}
+Some informations in the global dataset were left out
+because there were identifiers or yielded almost
+identical informations between themselves
+(\texttt{latitude}, \texttt{longitude},
+\texttt{X},\texttt{Y} or
+\texttt{department_name} same as the code information).
+
+Some information was hidden and implicit, so we created
+the columns to make them explicit (see Table 4).
 
 \subsection{Missing information}
 % - does not exist / exists but unknown: definition of each case
