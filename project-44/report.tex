@@ -171,7 +171,19 @@ how each takes into account these two cases.
 
 \subsection{Steps fitted inside the resampling loop}
 % - target encoding, imputation, rare categories, feature selection
-\blank{Motivation}{Which steps are fitted inside the folds, and what would go wrong otherwise?}
+
+In each outer fold, we ignore the held-out fold for
+all steps since using everybody helps build
+the person's target own feature, yielding a too optimistic
+$R^2$. In particular, for random forest, LightGBM
+and XGBoost, we use average target per category,
+medians for Ridge and random forests (for unknowns)
+and scaling and rare categories for Ridge. CatBoost
+encodes categories itself. On the
+inner folds, we choose the number of trees and
+correct after exponentiating the log target. Values
+calculated on the training folds are then applied
+to it.
 
 % ======================================================================
 \section{Model selection}
