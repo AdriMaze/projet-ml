@@ -156,7 +156,15 @@ the columns to make them explicit (see Table 4).
     \tab{missing}
 \end{table}
 
-\blank{Motivation}{Why separate the two cases? What does each library do with NaN?}
+We must separate the "doesn't exist" and the "exist
+but is unknown" data. Indeed, if for example
+a retiree has no current salary, we say it does not
+exist, since filling in with an estimate would
+make no sense for somebody who doesn't have a salary.
+In contrary, if the information is unknown (as for
+1,031 employees who have no job details and 1,166
+retirees with no known pensions) then we use an estimate
+and flag it for the model.
 
 \subsection{Steps fitted inside the resampling loop}
 % - target encoding, imputation, rare categories, feature selection
